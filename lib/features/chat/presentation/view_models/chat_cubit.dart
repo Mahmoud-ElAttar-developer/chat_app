@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../data/models/message_model.dart';
 import '../../data/repos/chat_repo.dart';
 import 'chat_state.dart';
 
@@ -6,6 +7,12 @@ class ChatCubit extends Cubit<ChatState> {
   final ChatRepo chatRepo;
 
   ChatCubit(this.chatRepo) : super(ChatInitial());
+
+  String get currentUserId => chatRepo.currentUserId;
+
+  Stream<List<MessageModel>> getMessagesStream(String receiverId) {
+    return chatRepo.getMessagesStream(receiverId);
+  }
 
   Future<void> fetchUsers() async {
     emit(ChatUsersLoading());
@@ -22,6 +29,6 @@ class ChatCubit extends Cubit<ChatState> {
     required String content,
   }) async {
     if (content.trim().isEmpty) return;
-    await chatRepo.sendMessage(receiverId: receiverId, content: content.trim());
+    await chatRepo.sendMessage(receiverId: receiverId, content: content);
   }
 }

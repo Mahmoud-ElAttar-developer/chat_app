@@ -1,4 +1,5 @@
 import 'package:chat_app/core/theme/app_colors.dart';
+import 'package:chat_app/core/utils/service_locator.dart';
 import 'package:chat_app/core/widgets/custom_auth_button.dart';
 import 'package:chat_app/features/auth/data/repos/auth_repo.dart';
 import 'package:chat_app/features/auth/presentation/view_models/auth_cubit.dart';
@@ -32,7 +33,7 @@ class _RegisterViewState extends State<RegisterView> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => AuthCubit(AuthRepo()),
+      create: (_) => AuthCubit(getIt.get<AuthRepo>()),
       child: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {
           if (state is AuthSuccess) {
@@ -62,7 +63,7 @@ class _RegisterViewState extends State<RegisterView> {
                       children: [
                         const CircleAvatar(
                           radius: 50,
-                          backgroundImage: AssetImage('assets/logo.png'),
+                          backgroundImage: AssetImage('assets/images.png'),
                         ),
                         const SizedBox(height: 15),
                         const Text(
@@ -132,7 +133,8 @@ class _RegisterViewState extends State<RegisterView> {
                                   MaterialPageRoute(builder: (_) => const LoginView()),
                                 );
                               },
-                              child: const Text('Login'),
+                              child: const Text('Login',
+                                  style: TextStyle(color: AppColors.black)),
                             ),
                           ],
                         ),

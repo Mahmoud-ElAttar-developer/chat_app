@@ -5,7 +5,7 @@ class AppTheme {
   static ThemeData get lightTheme {
     final baseBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(10),
-      borderSide: const BorderSide(color: AppColors.borderPink),
+      borderSide: const BorderSide(color: AppColors.green),
     );
     final errBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(10),

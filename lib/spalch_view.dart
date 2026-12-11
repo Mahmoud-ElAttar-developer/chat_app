@@ -25,7 +25,7 @@ class _SplashViewState extends State<SplashView> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Image.asset(
-        'assets/joker-the-joker-28092759-500-281.jpg',
+        'assets/images.png',
         fit: BoxFit.cover,
         height: double.infinity,
         width: double.infinity,
