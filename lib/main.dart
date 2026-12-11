@@ -1,7 +1,16 @@
-import 'package:chat_app/spalch_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:chat_app/core/theme/app_theme.dart';
+import 'package:chat_app/spalch_view.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Supabase.initialize(
+    url: 'https://mlmehubrockezqxqebvp.supabase.co',
+    publishableKey: 'sb_publishable_-ck7bS57PpqInZYyuKCpyw_0CDF8A-Y',
+  );
+
   runApp(const MainApp());
 }
 
@@ -11,29 +20,9 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: SpalchScreen(),
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        inputDecorationTheme: InputDecorationTheme(
-          prefixIconColor: Colors.black,
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: Color(0xfff432ff)),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: Color(0xfff432ff)),
-          ),
-          errorBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: Colors.red),
-          ),
-          focusedErrorBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: Colors.red),
-          ),
-        ),
-      ),
+      theme: AppTheme.lightTheme,
+      home: const SplashView(),
     );
   }
 }

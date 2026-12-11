@@ -1,14 +1,14 @@
-import 'package:chat_app/login_view.dart';
-import 'package:flutter/material.dart';
+import 'package:chat_app/features/auth/presentation/views/login_view.dart';
+import 'package:material_ui/material_ui.dart';
 
-class SpalchScreen extends StatefulWidget {
-  const SpalchScreen({super.key});
+class SplashView extends StatefulWidget {
+  const SplashView({super.key});
 
   @override
-  State<SpalchScreen> createState() => _SpalchScreenState();
+  State<SplashView> createState() => _SplashViewState();
 }
 
-class _SpalchScreenState extends State<SpalchScreen> {
+class _SplashViewState extends State<SplashView> {
   @override
   void initState() {
     super.initState();
